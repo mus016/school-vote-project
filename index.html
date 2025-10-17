@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Голосование</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #e8f0ff, #f0f2f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    button {
+      padding: 1em 2em;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #0070f3;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #0058c2;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="vote(2)">Голосовать за Вариант 2</button>
+
+  <script>
+    async function vote(option) {
+      const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeKafgMb_SqDydF8HBzKIfpdZWD8-00ExtxxGxb7M8lT-HNzg/formResponse";
+      const formData = new FormData();
+      formData.append("entry.973380477", option);
+      await fetch(formUrl, { method: "POST", body: formData });
+      alert("✅ Голос учтён!");
+    }
+  </script>
+</body>
+</html>
